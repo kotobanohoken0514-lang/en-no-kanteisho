@@ -270,6 +270,8 @@
 
       <p class="qr-note">このQRは3日で消えます。<br>気に入ったら画面を保存してくださいね。</p>
 
+      <a class="sub-btn" id="viewBtn" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">この画面で見る</a>
+
       <p class="qr-url" id="qrUrl"></p>
 
       <button class="sub-btn" id="nextBtn">次の人へ</button>
@@ -293,6 +295,7 @@
     const errEl     = document.getElementById('err');
     const submitBtn = document.getElementById('submitBtn');
     const nextBtn   = document.getElementById('nextBtn');
+    const viewBtn   = document.getElementById('viewBtn');
 
     function showErr(msg) {
       errEl.textContent = msg;
@@ -341,6 +344,7 @@
             correctLevel: QRCode.CorrectLevel.M
           });
           qrUrlEl.textContent = text;
+          viewBtn.href = text;
           qrView.classList.add('show');
         } else {
           waiting.classList.remove('show');
@@ -362,6 +366,7 @@
       document.getElementById('episode').value   = '';
       qrBox.innerHTML = '';
       qrUrlEl.textContent = '';
+      viewBtn.removeAttribute('href');
       qrView.classList.remove('show');
       formView.style.display = '';
       clearErr();
